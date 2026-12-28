@@ -1,0 +1,9 @@
+
+{
+    "myPassword": "skatePassword",
+    "apiPath": "myApiPath",
+    "dbConnect": "dbConnect",
+    "myKey": "RESEND_API_KEY",
+    "emailFrom": "EMAIL_FROM",
+    "rateLimit" : "Rate_LIMIT_KEY"
+}

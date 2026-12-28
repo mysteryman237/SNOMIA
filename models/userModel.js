@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const Joi = require('joi');
+const bcrypt = require('bcrypt');
 
 const userSchema = new mongoose.Schema({
     fullName: {
@@ -20,7 +20,7 @@ const userSchema = new mongoose.Schema({
     },
     hashPassword : {
         type: String,
-        maxlength: 80,
+        maxlength: 250,
         required: true,
         select: false,
     },
@@ -33,21 +33,28 @@ const userSchema = new mongoose.Schema({
     acceptedAt: {
         type : Date, default : Date.now }
     },
+    isActive: {
+        type: Boolean,
+        default: true
+    },
+    activeSessionId: {
+        type: String,
+        default: null
+    },
+    passwordResetToken: {
+        type: String,
+        default: null
+    },
+    passwordResetTokenTime: {
+        type: Date,
+        default: null
+    }
 });
+userSchema.methods.verifyPassword = async function(userPassword){
+    return await bcrypt.compare(userPassword, this.hashPassword);
+}
 
 const User = mongoose.model('users', userSchema, 'users');
 
-function validateUser(user) {
-    const schema = Joi.object({
-        fullName: Joi.string().min(3).max(255).required(),
-        email: Joi.string().min(5).max(255).required().email().lowercase(),
-        password: Joi.string().min(5).max(80).required()
-    });
 
-    return schema.validate(user);
-}
-
-module.exports = {
-    User,
-    validateUser
-};
+module.exports = User ;

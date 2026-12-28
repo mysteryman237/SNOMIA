@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <style>
+        body{
+            background-color: rgb(107, 79, 134);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            width: 100dvw;
+            gap: 2rem;
+            padding: 1rem;
+        }
+        ul{
+            list-style-type: none;
+            padding: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        li{
+            display: flex;
+            gap: 0.5rem;
+            padding: 10px;
+            color:white;
+        }
+    </style>
+</head>
+<body>
+    <h1>All details</h1>
+    <section>
+        <ul>
+            <% users.forEach(user => {   %>
+             <li>
+                <span> <%=user.fullName %> </span>
+                <span> <%=user.email %> </span>
+             </li>
+            <% })%>
+        </ul>
+    </section>
+</body>
+</html>

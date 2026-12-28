@@ -1,0 +1,4 @@
+{
+    "name": "SNOMAI_DEVELOMENT",
+    "dbConnect": "mongoDB_dev"
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login</title>
+    <style>
+        body{
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            justify-content: center;
+            align-items: center;
+            color: rgb(92, 92, 196);
+            margin-top: 5rem;
+        }
+        form{
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1rem;
+            font: 25px;
+        }
+        input{
+            padding: 5px;
+        }
+        div{
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+        button{
+            padding: 10px 5px;
+            border-radius: 10px;
+            border: none;
+            color: white;
+            background-color: rgb(31, 88, 219);
+        }
+    </style>
+</head>
+<body>
+    <h1>Log in</h1>
+    <form action="/login" method="post">
+        <div>
+            <label for="name">Username</label>
+            <input id="name" name="email" type="text">
+        </div>
+        <div>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password">
+        </div>
+        <button type="submit">Submit</button>
+    </form>
+    <% if(error){ %>
+      <p><%= error %></p>
+    <%} %>
+</body>
+</html>
