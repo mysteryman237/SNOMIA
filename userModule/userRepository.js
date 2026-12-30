@@ -3,7 +3,7 @@ const User = require('../models/userModel')
 
 async function getUser(userId){
     return User.findById(userId).select(
-        {hashPassword: 0, activeSessionId: 0, passwordResetToken: 0, passwordResetTokenTime: 0})
+        {fullName: 1, email: 1})
 }
 async function updateUser(userId, credentials){
  const allowdField = ['fullName'];

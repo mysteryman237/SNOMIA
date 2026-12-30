@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const authValidate = require('./authValidate');
 const authControl = require('./authController')
-const authMiddleWare = require('./authMiddleware')
+const authMiddleWare = require('./authenMiddleware')
 const authRateLimit = require('./authRateLimit')
 
 

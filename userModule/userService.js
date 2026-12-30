@@ -12,7 +12,7 @@ async function updateProfile(userId, credentials){
         error.statusCode = 400;
         throw error
     }
-    const user = await UserRepo.updateUser(userId, data)
+    const user = await UserRepo.updateUser(userId, {fullName})
     if(!user){
         const error = new Error("User not found");
         error.statusCode = 404;

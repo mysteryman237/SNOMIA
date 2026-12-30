@@ -46,12 +46,20 @@ const studentSchema = new mongoose.Schema({
                 required: true,
             },
     
-            medDetails: {
+    medDetails: {
                 type: String,
                 trim: true,
                 minlength: 5,
                 maxlength: 255,
-            }
+            },
+    isActive: {
+        type : Boolean,
+        default: true
+    },
+    deletedAt: {
+        type : Date,
+        default: null
+    }
 });
 
 const Student = mongoose.model('Students', studentSchema, 'students');
